@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RickManagerPro 2.0: leia-me do gerenciador de meta e stop para MT5</title>
+<meta name="description" content="Como instalar e configurar o RickManagerPro no MetaTrader 5: alvo por ciclo, alvo diário, perda máxima e desligamento do Algotrading." />
+<meta property="og:title" content="RickManagerPro 2.0: leia-me do gerenciador de meta e stop para MT5" />
+<meta property="og:description" content="Como instalar e configurar o RickManagerPro no MetaTrader 5: alvo por ciclo, alvo diário, perda máxima e desligamento do Algotrading." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#070B15;--bg1:#0E1525;--bd:#263248;--tx:#E6ECF5;--tx2:#A3B2CE;--g:#0ECFA8;--gold:#E8B64D}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--tx);font-family:'DM Sans','Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.65}
+  a{color:var(--g)} :focus-visible{outline:2px solid var(--g);outline-offset:3px}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  nav{border-bottom:1px solid var(--bd)} nav .wrap{padding-top:18px;padding-bottom:18px}
+  nav a{text-decoration:none;font-weight:700}
+  header{padding:44px 0 8px} header img{width:100%;height:auto;border-radius:14px;margin-top:28px;display:block}
+  h1{font-size:clamp(32px,6vw,46px);line-height:1.1;letter-spacing:-.03em} header p{color:var(--tx2);margin:14px 0 22px;font-size:19px}
+  h2{font-size:25px;line-height:1.25;margin:46px 0 12px;color:var(--gold)}
+  p+p,ol+p,ul+p,.tw+p{margin-top:12px} ol,ul{padding-left:24px} li{margin:7px 0}
+  .btn{display:inline-block;background:var(--g);color:#032019;text-decoration:none;font-weight:700;border-radius:12px;padding:14px 24px}
+  .tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;margin:14px 0}
+  table{width:100%;border-collapse:collapse;min-width:560px;font-size:15.5px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--bd);vertical-align:top} tr:last-child td{border-bottom:0}
+  th{background:var(--bg1);color:var(--tx2)} td:first-child{font-weight:600}
+  footer{margin-top:56px;padding:26px 0 44px;border-top:1px solid var(--bd);color:var(--tx2);font-size:15px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="/">← Voltar para a loja RickEA</a></div></nav>
+<main class="wrap">
+<header>
+<h1>RickManagerPro 2.0</h1>
+<p>Gerenciador de meta e stop para MetaTrader 5. Ele não abre operações: acompanha as suas ordens e as dos seus robôs, e fecha tudo quando o alvo ou o limite é atingido.</p>
+<a class="btn" href="/downloads/RickManagerPro.ex5" download>Baixar grátis (.ex5)</a>
+<img src="/assets/capa-rickmanager.webp" width="1416" height="880" alt="Capa do RickManager" />
+</header>
+
+<h2>Instalação</h2>
+<ol>
+<li>Baixe o arquivo <b>RickManagerPro.ex5</b>.</li>
+<li>No MT5, abra <b>Arquivo → Abrir Pasta de Dados</b> e cole o arquivo em <b>MQL5 → Experts</b>.</li>
+<li>No Navegador, clique com o botão direito em <b>Expert Advisors → Atualizar</b>.</li>
+<li>Arraste o RickManagerPro para o gráfico do ativo que você quer gerenciar.</li>
+<li>Na aba <b>Comum</b>, marque <b>Permitir importação de DLL</b>.</li>
+<li>Ajuste os alvos, dê OK e deixe o <b>Algotrading ligado</b>.</li>
+</ol>
+<p>A DLL é a <b>user32.dll</b>, do próprio Windows. Ela serve só para apertar o botão Algotrading, porque o MT5 não oferece outro jeito. Sem essa permissão, ele fecha as ordens normalmente, mas pede que você desligue o botão na mão.</p>
+
+<h2>Como ele funciona</h2>
+<div class="tw"><table><thead><tr><th>Situação</th><th>O que ele faz</th></tr></thead><tbody><tr><td>Alvo por ciclo</td><td>Fecha as ordens gerenciadas e começa outro ciclo do zero. Os robôs continuam operando.</td></tr><tr><td>Alvo diário</td><td>Fecha as ordens, cancela as pendentes e desliga o Algotrading até o dia seguinte.</td></tr><tr><td>Perda máxima diária</td><td>Faz o mesmo que o alvo diário, no prejuízo. <b>Vem desligada</b>: ative se quiser essa proteção.</td></tr></tbody></table></div>
+<p>O total do ciclo soma as ordens que já fecharam com o flutuante das abertas. Por isso, ao bater o alvo, ele também fecha ordens que estejam no negativo, desde que a soma alcance o valor.</p>
+<p>O ciclo não zera ao reiniciar o MT5 nem na virada do dia. Ele só recomeça ao bater o alvo ou quando você clica em <b>Reset Ciclo</b>. O dia vira no horário do servidor da corretora.</p>
+
+<h2>Parâmetros principais</h2>
+<div class="tw"><table><thead><tr><th>Parâmetro</th><th>Padrão</th><th>Para que serve</th></tr></thead><tbody><tr><td>Alvo por Ciclo</td><td>100</td><td>Lucro que encerra o ciclo, na moeda da conta.</td></tr><tr><td>Alvo Diário</td><td>300</td><td>Lucro que encerra o dia. Use um valor maior que o do ciclo.</td></tr><tr><td>Ativar Perda Máxima Diária</td><td>false</td><td>Liga o limite de prejuízo do dia.</td></tr><tr><td>Perda Máxima Diária</td><td>1500</td><td>Valor do limite, sempre positivo.</td></tr><tr><td>Fechar ordens ao atingir Alvo de Ciclo</td><td>true</td><td>Em false, ele só avisa.</td></tr><tr><td>Suspenso: desligar o Algotrading</td><td>true</td><td>Desliga o botão ao encerrar o dia e religa no dia seguinte.</td></tr><tr><td>Suspenso: máximo de ordens novas a fechar</td><td>3</td><td>Trava para não perder no spread quando um robô insiste em abrir ordens.</td></tr><tr><td>Apenas alertar</td><td>false</td><td>Em true, ele nunca fecha nada, nem na perda máxima.</td></tr><tr><td>Gerenciar só o símbolo do gráfico</td><td>true</td><td>Em false, gerencia todos os ativos da conta.</td></tr><tr><td>Magic gerenciado</td><td>-1</td><td>-1 gerencia todos, 0 só as ordens manuais, ou informe o magic de um robô.</td></tr><tr><td>Ignorar posições abertas antes de ligar</td><td>true</td><td>Em false, as ordens antigas entram na soma e também são fechadas.</td></tr></tbody></table></div>
+
+<h2>Antes de usar</h2>
+<ul>
+<li><b>Conta cent:</b> os valores são na moeda da conta. Um alvo de 100 equivale a 100 cents, ou US$ 1.</li>
+<li><b>Com o Algotrading desligado, todos os robôs</b> daquele MT5 param, em todos os ativos. Stops e alvos já enviados continuam na corretora, mas trailing e saídas automáticas param.</li>
+<li><b>Mesma conta em outro MT5:</b> ele só desliga o terminal em que está. No outro, vale a trava de 3 ordens. Depois da terceira, ele para de fechar e avisa qual robô desligar.</li>
+<li><b>Não remova o gerenciador enquanto estiver suspenso:</b> é ele que religa o Algotrading no dia seguinte.</li>
+<li><b>Ordens pendentes antigas</b> não são canceladas quando a opção de ignorar posições antigas está ligada.</li>
+<li><b>O valor final pode variar</b> um pouco do alvo ou do limite, porque o preço anda enquanto as ordens fecham. Em notícias e gaps, a diferença pode ser maior.</li>
+</ul>
+
+<h2>Vindo do RickManager 1.20</h2>
+<p>O RickManager antigo cuidava sempre da conta inteira. O Pro começa cuidando só do ativo do gráfico e ignora as ordens já abertas. Para ter o alcance de antes, coloque em <b>false</b> as opções <b>Gerenciar só o símbolo do gráfico</b> e <b>Ignorar posições abertas antes de ligar</b>. Não use os dois ao mesmo tempo.</p>
+
+<h2>Teste primeiro na conta demo</h2>
+<p>Comece com um alvo baixo e veja se ele fecha as ordens e desliga o botão Algotrading como esperado. Operar envolve risco de perda, e nenhum gerenciador garante resultado. Mantenha o stop de cada operação.</p>
+</main>
+<footer><div class="wrap">© RickEA Investments, criado por RicharTrader. <a href="/">Voltar para a loja</a></div></footer>
+</body>
+</html>
