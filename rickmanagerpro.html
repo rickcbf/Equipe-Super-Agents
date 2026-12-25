@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RickManagerPro 2.0: leia-me do gerenciador de meta e stop para MT5</title>
+<title>RickManagerPro 2.01: leia-me do gerenciador de meta e stop para MT5</title>
 <meta name="description" content="Como instalar e configurar o RickManagerPro no MetaTrader 5: alvo por ciclo, alvo diário, perda máxima e desligamento do Algotrading." />
-<meta property="og:title" content="RickManagerPro 2.0: leia-me do gerenciador de meta e stop para MT5" />
+<meta property="og:title" content="RickManagerPro 2.01: leia-me do gerenciador de meta e stop para MT5" />
 <meta property="og:description" content="Como instalar e configurar o RickManagerPro no MetaTrader 5: alvo por ciclo, alvo diário, perda máxima e desligamento do Algotrading." />
 <meta property="og:type" content="website" />
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -36,7 +36,7 @@
 <nav><div class="wrap"><a href="/">← Voltar para a loja RickEA</a></div></nav>
 <main class="wrap">
 <header>
-<h1>RickManagerPro 2.0</h1>
+<h1>RickManagerPro 2.01</h1>
 <p>Gerenciador de meta e stop para MetaTrader 5. Ele não abre operações: acompanha as suas ordens e as dos seus robôs, e fecha tudo quando o alvo ou o limite é atingido.</p>
 <a class="btn" href="/downloads/RickManagerPro.ex5" download>Baixar grátis (.ex5)</a>
 <img src="/assets/capa-rickmanagerpro.webp" width="1416" height="880" alt="Capa do RickManagerPro" />
@@ -51,7 +51,7 @@
 <li>Na aba <b>Dependências</b>, marque <b>Permitir DLL externo</b>. Em algumas versões do MT5, a opção fica na aba <b>Comum</b>, como <b>Permitir importação de DLL</b>.</li>
 <li>Ajuste os alvos, dê OK e deixe o <b>Algotrading ligado</b>.</li>
 </ol>
-<p>A DLL é a <b>user32.dll</b>, do próprio Windows. Ela serve só para apertar o botão Algotrading, porque o MT5 não oferece outro jeito. Sem essa permissão, ele fecha as ordens normalmente, mas pede que você desligue o botão na mão.</p>
+<p>A DLL é a <b>user32.dll</b>, do próprio Windows. Ela serve só para apertar o botão Algotrading, porque o MT5 não oferece outro jeito. A permissão é <b>obrigatória</b>: sem ela, o MT5 não carrega o RickManagerPro.</p>
 
 <h2>Como ele funciona</h2>
 <div class="tw"><table><thead><tr><th>Situação</th><th>O que ele faz</th></tr></thead><tbody><tr><td>Alvo por ciclo</td><td>Fecha as ordens gerenciadas e começa outro ciclo do zero. Os robôs continuam operando.</td></tr><tr><td>Alvo diário</td><td>Fecha as ordens, cancela as pendentes e desliga o Algotrading até o dia seguinte.</td></tr><tr><td>Perda máxima diária</td><td>Faz o mesmo que o alvo diário, no prejuízo. <b>Vem desligada</b>: ative se quiser essa proteção.</td></tr></tbody></table></div>
